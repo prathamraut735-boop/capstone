@@ -116,7 +116,7 @@ def create_my_child(
         subscription_snapshot = _transaction_read(transaction, subscription_ref)
         subscription_data = subscription_snapshot.to_dict() if subscription_snapshot.exists else None
         plan = get_plan(effective_plan_id(subscription_data))
-        existing_children = transaction.get(children_ref)
+        existing_children = transaction.get(children_ref.order_by("__name__"))
         active_learners = sum(
             1
             for child in existing_children
@@ -147,6 +147,8 @@ def create_my_child(
 
     try:
         create_learner(database.transaction())
+    except HTTPException:
+        raise
     except GoogleAPICallError:
         logger.exception("Firestore learner creation failed.")
         raise HTTPException(

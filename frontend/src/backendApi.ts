@@ -152,7 +152,10 @@ export interface StudentEntitlements {
   publishedLearningLevelIds: number[];
 }
 
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "https://capstone-gq7h.onrender.com").replace(/\/+$/, "");
+const defaultApiBaseUrl = import.meta.env.DEV
+  ? "http://127.0.0.1:8000"
+  : "https://capstone-gq7h.onrender.com";
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || defaultApiBaseUrl).replace(/\/+$/, "");
 
 async function apiRequest(user: User, path: string, init?: RequestInit): Promise<unknown> {
   const token = await user.getIdToken();

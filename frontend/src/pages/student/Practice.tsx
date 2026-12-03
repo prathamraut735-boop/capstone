@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AudioLines, Check, Clock3, FileAudio2, LockKeyhole, Mic2, ShieldCheck, Upload } from "lucide-react";
+import { AudioLines, Check, Clock3, FileAudio2, LockKeyhole, Mic2, ShieldCheck, Sparkles, Upload } from "lucide-react";
 import { recentPractices } from "../../data/mockData";
 import { PageHeading, SectionTitle, StatusPill } from "../../components/UI";
 import {
@@ -16,6 +16,7 @@ export default function Practice() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [showAiFeedbackPreview, setShowAiFeedbackPreview] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -104,6 +105,35 @@ export default function Practice() {
           <div className="duration-chip"><Clock3 size={15} /> Max recording: 4 minutes</div>
         </aside>
       </div>
+      <section className="panel ai-preview-card" aria-labelledby="ai-preview-title">
+        <div className="ai-preview-heading">
+          <span className="ai-preview-icon"><Sparkles size={18} /></span>
+          <div>
+            <span className="eyebrow">AI PRACTICE CHECK · DEMO</span>
+            <h2 id="ai-preview-title">Preview music feedback</h2>
+          </div>
+        </div>
+        <p>This sample shows the kind of pitch and rhythm tips a future tool might offer. It does not listen to or assess a recording.</p>
+        <button
+          className="button button-outline ai-preview-button"
+          type="button"
+          aria-expanded={showAiFeedbackPreview}
+          aria-controls="ai-feedback-preview"
+          onClick={() => setShowAiFeedbackPreview((visible) => !visible)}
+        >
+          <Sparkles size={15} />
+          {showAiFeedbackPreview ? "Hide sample feedback" : "Show sample feedback"}
+        </button>
+        {showAiFeedbackPreview && (
+          <div className="ai-feedback-preview" id="ai-feedback-preview" role="region" aria-live="polite" aria-label="Sample AI feedback">
+            <span className="ai-feedback-label">Example only · not based on your audio</span>
+            <p><strong>Pitch:</strong> Hum the starting note first, then sing a short phrase.</p>
+            <p><strong>Rhythm:</strong> Tap a slow, even beat before you play.</p>
+            <p><strong>Try next:</strong> Practise one phrase at a comfortable pace and pause between tries.</p>
+            <small>Your teacher remains in charge of feedback and learning progression.</small>
+          </div>
+        )}
+      </section>
       <section className="panel submissions-panel">
         <SectionTitle title="Previous submissions" />
         <div className="submission-list">

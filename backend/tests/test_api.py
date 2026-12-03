@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from firebase_admin import auth as firebase_auth
 from google.api_core.exceptions import ServiceUnavailable
 
-from app import main
+from app import config, main
 
 
 class FakeSnapshot:
@@ -169,17 +169,18 @@ def test_unexpected_firestore_error_returns_safe_500(
     assert response.json()["detail"] == "Unable to retrieve the user profile."
 
 
-def test_cors_allows_local_vite_origin(api_client: TestClient) -> None:
+@pytest.mark.parametrize("origin", ["http://localhost:5173", "http://127.0.0.1:5173"])
+def test_cors_allows_local_vite_origins(api_client: TestClient, origin: str) -> None:
     response = api_client.options(
         "/api/v1/users/me",
         headers={
-            "Origin": "http://localhost:5173",
+            "Origin": origin,
             "Access-Control-Request-Method": "GET",
             "Access-Control-Request-Headers": "authorization",
         },
     )
     assert response.status_code == 200
-    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+    assert response.headers["access-control-allow-origin"] == origin
 
 
 def test_cors_does_not_allow_arbitrary_origin(api_client: TestClient) -> None:
@@ -196,7 +197,7 @@ def test_cors_does_not_allow_arbitrary_origin(api_client: TestClient) -> None:
 def test_cors_rejects_wildcard_configuration(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("FRONTEND_ORIGINS", "*")
     with pytest.raises(RuntimeError, match="explicit frontend origins"):
-        main.get_allowed_origins()
+        config.get_allowed_origins()
 
 
 def test_authentication_service_failure_returns_503(

@@ -64,10 +64,15 @@ class MemoryCollection:
             if len(path) == len(self.path) + 1 and path[:-1] == self.path
         ]
 
+    def order_by(self, field_path: str) -> "MemoryCollection":
+        assert field_path == "__name__"
+        return self
+
 
 class MemoryTransaction:
-    def get(self, reference: MemoryDocument | MemoryCollection) -> list[MemorySnapshot]:
-        return reference.stream() if isinstance(reference, MemoryCollection) else [reference.get()]
+    def get(self, reference: MemoryDocument | MemoryCollection) -> Iterator[MemorySnapshot]:
+        snapshots = reference.stream() if isinstance(reference, MemoryCollection) else [reference.get()]
+        return iter(snapshots)
 
     def set(self, document: MemoryDocument, data: dict[str, Any]) -> None:
         document.set(data)

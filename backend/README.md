@@ -29,10 +29,13 @@ Start the API from the repository root:
 backend/.venv/bin/python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
-The local Vite origin defaults to `http://localhost:5173`. For deployment, set
+The local Vite origin defaults to `http://localhost:5173`; development CORS
+allows both `http://localhost:5173` and `http://127.0.0.1:5173`. The frontend
+uses the local API by default in development. For deployment, set
 `ENVIRONMENT=production` and set `FRONTEND_ORIGINS` to the exact comma-separated
-frontend origins. Wildcard CORS origins are rejected. Set
-`VITE_API_BASE_URL` in the frontend to the deployed API origin. The
+frontend origins, such as the production Vercel domain. Wildcard CORS origins
+are rejected. Set `VITE_API_BASE_URL` in the frontend to the deployed API
+origin. The
 `STUDENT_AUTH_EMAIL_DOMAIN` value must match the Firebase Auth account aliases
 created by this API. These aliases are internal and are never shown to
 students; students sign in with their Student ID.

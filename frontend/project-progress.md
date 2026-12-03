@@ -48,7 +48,7 @@
 
 ## Demo and privacy notes
 
-Student learning content, lessons, progress, feedback and practice submissions remain fictional examples. Parent email/password accounts use Firebase Authentication; enable the Email/Password provider and configure authorized domains before deployment. Signup saves a parent profile to Firestore, and login creates or syncs the signed-in user's `users/{uid}` profile. Firestore rules are configured through the root `firebase.json`; users can access only their own profile and cannot change their role. Deploy them with `firebase deploy --only firestore:rules`. The FastAPI backend verifies Firebase ID tokens. Parent learner and booking endpoints enforce the role stored in the user's profile; administrator session publishing requires a profile whose role was provisioned by a trusted administrator.
+Student learning content, lessons, progress, feedback and practice submissions remain fictional examples. The Practice page has a sample AI feedback preview with pitch and rhythm tips; it is static demo text and does not analyze or upload audio. Parent email/password accounts use Firebase Authentication; enable the Email/Password provider and configure authorized domains before deployment. Signup saves a parent profile to Firestore, and login creates or syncs the signed-in user's `users/{uid}` profile. Firestore rules are configured through the root `firebase.json`; users can access only their own profile and cannot change their role. Deploy them with `firebase deploy --only firestore:rules`. The FastAPI backend verifies Firebase ID tokens. Parent learner and booking endpoints enforce the role stored in the user's profile; administrator session publishing requires a profile whose role was provisioned by a trusted administrator.
 
 Parent-owned learner profiles store required first name and age range plus the approved optional profile fields. Learner IDs, Student IDs and parent IDs are assigned by the backend. Parent-issued activation codes are single-use, expire after 24 hours, and are stored only as hashes; activation creates a separate Firebase student account with an unverified internal email alias. Student ID/password login is verified through the backend and exchanged for a Firebase custom token. Parents can generate a temporary student password for recovery; it is returned once and never stored in Firestore. Student routes require an active backend-verified student-to-learner link. Profile pictures are limited to JPEG/PNG/WebP under 2 MB and served through authenticated API responses. Student learning data, dashboard feedback and teacher assignments are still sample or unpopulated data. The parent dashboard, subscription, settings, administrator and teacher pages remain demonstrations. Guardian identity verification/consent, payment processing, recording/upload, AI feedback and subscription billing are not implemented.
 
@@ -62,8 +62,9 @@ npm run dev
 ```
 
 In a second terminal, follow the setup and start instructions in
-[backend/README.md](../backend/README.md). The frontend defaults to the
-deployed API; set `VITE_API_BASE_URL=http://localhost:8000` to use a local API.
+[backend/README.md](../backend/README.md). Vite development uses the local API
+at `http://127.0.0.1:8000` by default. Set `VITE_API_BASE_URL` to override it.
+Production uses the deployed API by default.
 
 Create a production build with `npm run build`.
 

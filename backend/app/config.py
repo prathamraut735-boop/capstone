@@ -28,7 +28,7 @@ def get_allowed_origins() -> list[str]:
     if not configured_origins:
         if environment == "production":
             raise RuntimeError("FRONTEND_ORIGINS must be configured in production.")
-        return ["http://localhost:5173"]
+        return ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     origins = [
         origin.strip().rstrip("/")
